@@ -1,0 +1,113 @@
+[hidden] { display: none !important; }
+
+.profile-hero {
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(185,154,221,.25), transparent 40%),
+        radial-gradient(ellipse at 85% 80%, rgba(233,183,208,.2), transparent 38%),
+        linear-gradient(120deg, #352943, #493653 55%, #382c4b);
+}
+
+.container { padding-top: 45px; }
+.profile-stack { display: grid; gap: 22px; }
+
+/* PROFILE CARD */
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    background: linear-gradient(145deg, #493a5a, #352b46);
+    border: 1px solid #665477;
+    border-radius: 17px;
+    box-shadow: 0 10px 25px #17102025;
+}
+
+.avatar {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: #30263d;
+    font: 800 28px Manrope, sans-serif;
+}
+
+.profile-id {flex: 1; min-width: 0; }
+.profile-id h2 { margin: 0 0 4px; font: 800 22px Manrope, sans-serif; overflow-wrap: anywhere; }
+.profile-id p { margin: 0; font-size: 13px; }
+
+.profile-stats { display: flex; gap: 12px; }
+.profile-stats a {
+    display: grid;
+    place-items: center;
+    min-width: 78px;
+    padding: 10px 14px;
+    background: #5a466c;
+    border-radius: 13px;
+    transition: .2s ease;
+}
+.profile-stats a:hover { transform: translateY(-3px); background: #67507c; }
+.profile-stats strong { font: 800 22px Manrope, sans-serif; color: var(--yellow); }
+.profile-stats span { font-size: 11px; color: var(--muted); }
+
+/* SECTIONS */
+.profile-section .section-title { font-size: 24px; letter-spacing: -.5px; margin: 6px 0 0; }
+.section-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* VIEW MODE */
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 0; }
+.details dt { font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+.details dd { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.wide { grid-column: 1 / -1; }
+
+/* EDIT MODE */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+.form-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.pw-box { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.pw-box summary { cursor: pointer; font-size: 12px; font-weight: 800; color: #e8d9f0; }
+.notice.error { color: #ff9db1; }
+
+/* ORDERS + CART */
+.activity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.mini-stats div { text-align: center; padding: 12px 6px; background: #3f3452; border-radius: 12px; }
+.mini-stats strong { display: block; font: 800 20px Manrope, sans-serif; color: var(--yellow); }
+.mini-stats span { font-size: 11px; color: var(--muted); }
+
+.mini-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.mini-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: #3f3452;
+    border-radius: 12px;
+    font-size: 13px;
+}
+.mini-list small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+.mini-list .empty-note { justify-content: center; color: var(--muted); }
+
+.pill { flex: none; padding: 4px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; background: #5a466c; }
+.pill.pending   { color: var(--yellow); }
+.pill.progress  { color: var(--pink); }
+.pill.delivered { color: var(--mint); }
+
+.mini-total { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.mini-total strong { color: var(--yellow); font-family: Manrope, sans-serif; }
+
+@media (max-width: 760px) {
+    .profile-card { flex-wrap: wrap; }
+    .profile-stats { width: 100%; }
+    .profile-stats a { flex: 1; }
+    .details, .form-grid, .activity-grid { grid-template-columns: 1fr; }
+}
