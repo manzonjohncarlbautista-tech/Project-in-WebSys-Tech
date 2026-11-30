@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteMe | My Account</title>
+    <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="index.html" class="brand">NoteMe<span>.</span></a>
+
+    <div class="header-actions">
+        <a href="checkout.html" class="header-cart" aria-label="View cart">
+            <span class="cart-label">Cart</span> <span class="cart-count">0</span>
+        </a>
+        <a href="index.html" class="home-button">Home</a>
+
+        <button class="menu-toggle" id="menuToggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+
+    <nav class="menu-panel" id="mainNav">
+        <div class="menu-title">Explore NoteMe</div>
+        <a href="product-overview.html">Products</a>
+        <a href="design-customization.html">Design Customization</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="pending-orders.html">My Orders</a>
+        <a href="profile.html" class="active">My Account</a>
+        <a href="about-support.html">About &amp; Support</a>
+        <a href="#" id="menuLogout">Log Out</a>
+    </nav>
+</header>
+
+<section class="page-hero profile-hero">
+    <span class="eyebrow">YOUR NOTE ME ACCOUNT</span>
+    <h1>My <em>Account.</em></h1>
+    <p>Manage your profile, check your orders, and see what's in your cart, all in one place.</p>
+</section>
+
+<main class="container">
+<div class="profile-stack">
+
+    <!-- PROFILE CARD -->
+    <section class="profile-card">
+        <div class="avatar" id="avatar">?</div>
+        <div class="profile-id">
+            <h2 id="pName">Loading…</h2>
+            <p id="pUsername" class="muted"></p>
+        </div>
+        <div class="profile-stats">
+            <a href="pending-orders.html"><strong id="statOrders">0</strong><span>Orders</span></a>
+            <a href="checkout.html"><strong id="statCart">0</strong><span>In Cart</span></a>
+        </div>
+    </section>
+
+    <!-- ACCOUNT DETAILS -->
+    <section class="form-card profile-section">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">ACCOUNT DETAILS</span>
+                <h2 class="section-title">Profile</h2>
+            </div>
+            <button class="btn btn-small" id="editBtn" type="button">Edit Profile</button>
+        </div>
+
+        <dl class="details" id="viewMode">
+            <div><dt>Username</dt><dd id="vUsername">-</dd></div>
+            <div><dt>Full Name</dt><dd id="vName">-</dd></div>
+            <div><dt>Age</dt><dd id="vAge">-</dd></div>
+            <div><dt>Email</dt><dd id="vEmail">-</dd></div>
+            <div class="wide"><dt>Address</dt><dd id="vAddress">-</dd></div>
+        </dl>
+
+        <form id="editForm" hidden novalidate>
+            <div class="form-grid">
+                <label>Full Name
+                    <input type="text" id="eName" required>
+                </label>
+                <label>Age
+                    <input type="number" id="eAge" min="1" required>
+                </label>
+                <label class="wide">Email
+                    <input type="email" id="eEmail" required>
+                </label>
+                <label class="wide">Address
+                    <textarea id="eAddress" rows="3" required></textarea>
+                </label>
+            </div>
+
+            <details class="pw-box">
+                <summary>Change password (optional)</summary>
+                <div class="form-grid">
+                    <label>Current Password
+                        <input type="password" id="ePwCurrent" autocomplete="current-password">
+                    </label>
+                    <label>New Password
+                        <input type="password" id="ePwNew" autocomplete="new-password" placeholder="More than 5 characters">
+                    </label>
+                </div>
+            </details>
+
+            <div class="form-actions">
+                <button class="btn" type="submit" id="saveBtn">Save Changes</button>
+                <button class="btn btn-light" type="button" id="cancelBtn">Cancel</button>
+            </div>
+            <p class="notice" id="profileStatus" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <!-- ORDERS + CART -->
+    <section class="activity-grid">
+
+        <div class="form-card profile-section">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">ORDERS</span>
+                    <h2 class="section-title">My Orders</h2>
+                </div>
+                <a href="pending-orders.html" class="btn btn-small btn-light">View all</a>
+            </div>
+
+            <div class="mini-stats">
+                <div><strong id="oPending">0</strong><span>Pending</span></div>
+                <div><strong id="oProgress">0</strong><span>In Progress</span></div>
+                <div><strong id="oDelivered">0</strong><span>Delivered</span></div>
+            </div>
+
+            <ul class="mini-list" id="recentOrders"></ul>
+        </div>
+
+        <div class="form-card profile-section">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">CART</span>
+                    <h2 class="section-title">My Cart</h2>
+                </div>
+                <a href="checkout.html" class="btn btn-small btn-light">Checkout</a>
+            </div>
+
+            <ul class="mini-list" id="cartItems"></ul>
+
+            <div class="mini-total">
+                <span>Cart Total</span>
+                <strong id="cartTotal">₱0</strong>
+            </div>
+        </div>
+
+    </section>
+</div>
+</main>
+
+<footer class="site-footer">
+    <div>
+        <a href="index.html" class="brand">NoteMe<span>.</span></a>
+        <p>Digital things that work for u.</p>
+    </div>
+    <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="product-overview.html">Products</a>
+        <a href="about-support.html">Support</a>
+    </div>
+</footer>
+
+<script src="features.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
